@@ -1,5 +1,7 @@
 # Helpdesk Ticketing System
 
+**▶ Live demo:** https://yash-patel-it.github.io/helpdesk-ticketing/ — interactive browser demo (data stays in your browser); full Python app below.
+
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Dependencies](https://img.shields.io/badge/dependencies-none%20(stdlib%20only)-brightgreen)
 ![Database](https://img.shields.io/badge/database-SQLite-lightgrey)
@@ -228,14 +230,6 @@ ticket CRUD/search/stats/seed behaviour.
 
 MIT — see [LICENSE](LICENSE). Copyright © 2026 Yash Patel.
 
-## Live demo (Vercel)
+## Live demo (GitHub Pages)
 
-Deployed as a Python serverless function: `api/index.py` exposes the app
-as a WSGI callable (`helpdesk/wsgi.py`, same routes/db/views as local),
-and `vercel.json` rewrites all paths to it. No dependencies
-(`requirements.txt` is intentionally empty of packages).
-
-**Demo limitation:** SQLite lives in `/tmp` on Vercel and is ephemeral —
-[Demo] tickets are seeded on cold start and any changes reset when the
-instance recycles. Local runs (`python3 app.py`) keep a persistent
-`helpdesk.db` as before.
+Static interactive demo in `docs/` (dashboard, workflow, SLA, localStorage) at https://yash-patel-it.github.io/helpdesk-ticketing/ . The Python app also remains deployable as a serverless function via `api/index.py`.

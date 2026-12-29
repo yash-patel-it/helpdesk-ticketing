@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help Desk Ticketing — Live Demo | Yash Patel</title>
+<meta name="description" content="Interactive browser demo of Yash Patel's help desk ticketing system with SLA tracking and status workflow.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header><span class="badge">Live demo · Personal/lab project</span>
+<h1>Help Desk Ticketing System</h1>
+<p class="sub">Tier 1 service-desk loop in your browser: raise a ticket, triage by priority, track the SLA clock, and work it through New → In Progress → Waiting → Resolved → Closed.</p>
+<div class="notice"><strong>How this demo works:</strong> data is stored only in your browser (localStorage) — nothing is sent to a server. The full Python + SQLite app is in the <a href="https://github.com/yash-patel-it/helpdesk-ticketing">GitHub repo</a>. Seed tickets are labelled [Demo].</div>
+</header>
+<main>
+<section class="grid" id="stats" aria-label="Dashboard statistics"></section>
+<div class="toolbar">
+<div><label for="search">Search</label><input id="search" type="search" placeholder="Title, requester, category…"></div>
+<div><label for="fstatus">Status</label><select id="fstatus"><option value="">All statuses</option></select></div>
+<div><label for="fpriority">Priority</label><select id="fpriority"><option value="">All priorities</option></select></div>
+<button id="toggleForm" type="button">+ New ticket</button>
+<button id="reset" type="button" class="secondary">Reset demo</button>
+</div>
+<form class="card" id="form" hidden>
+<h2>Create ticket</h2>
+<label>Title<input id="t-title" required maxlength="120" placeholder="e.g. Laptop won't connect to Wi-Fi"></label>
+<label>Description<textarea id="t-desc" rows="3" maxlength="600"></textarea></label>
+<label>Requester<input id="t-requester" required maxlength="60" placeholder="Name"></label>
+<label>Category<select id="t-category"></select></label>
+<label>Priority<select id="t-priority"></select></label>
+<button type="submit">Create ticket</button> <span id="formMsg" class="meta"></span>
+</form>
+<p id="msg" class="meta" role="status"></p>
+<section id="list" aria-label="Tickets"></section>
+</main>
+<footer>Built by Yash Patel — Computer Systems Technician – Networking diploma (St. Clair College, 2025), CCNA (2025). <a href="https://yash-patel-it.github.io/portfolio/">Portfolio</a> · <a href="https://github.com/yash-patel-it">GitHub</a></footer>
+<script src="assets/app.js"></script>
+</body></html>
