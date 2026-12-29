@@ -227,3 +227,15 @@ ticket CRUD/search/stats/seed behaviour.
 ## License
 
 MIT — see [LICENSE](LICENSE). Copyright © 2026 Yash Patel.
+
+## Live demo (Vercel)
+
+Deployed as a Python serverless function: `api/index.py` exposes the app
+as a WSGI callable (`helpdesk/wsgi.py`, same routes/db/views as local),
+and `vercel.json` rewrites all paths to it. No dependencies
+(`requirements.txt` is intentionally empty of packages).
+
+**Demo limitation:** SQLite lives in `/tmp` on Vercel and is ephemeral —
+[Demo] tickets are seeded on cold start and any changes reset when the
+instance recycles. Local runs (`python3 app.py`) keep a persistent
+`helpdesk.db` as before.
