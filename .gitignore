@@ -1,0 +1,16 @@
+# Local SQLite databases (demo data is re-seeded on first run)
+*.db
+*.db-journal
+*.sqlite3
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments and editor/OS noise
+.venv/
+venv/
+.DS_Store
+.vscode/
+.idea/
